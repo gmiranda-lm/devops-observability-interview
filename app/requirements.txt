@@ -14,4 +14,4 @@ opentelemetry-instrumentation-flask==0.50b0
 opentelemetry-instrumentation-requests==0.50b0
 
 # Used by the optional load generator
-requests==2.32.3
+requests==2.33.0
