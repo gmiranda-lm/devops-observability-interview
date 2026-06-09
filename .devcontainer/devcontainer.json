@@ -1,9 +1,6 @@
 {
   "name": "Observability Interview",
-  "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
-  },
+  "image": "mcr.microsoft.com/devcontainers/universal:2-linux",
   "forwardPorts": [8000, 9090, 3000, 16686, 3100],
   "portsAttributes": {
     "8000": { "label": "Bookstore API" },
