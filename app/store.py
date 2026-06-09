@@ -14,7 +14,12 @@ BOOKS = {
     2: {"id": 2, "title": "Site Reliability Engineering", "price": 34.99, "stock": 3},
     3: {"id": 3, "title": "Observability Engineering", "price": 45.00, "stock": 0},
     4: {"id": 4, "title": "The Phoenix Project", "price": 24.99, "stock": 12},
-    5: {"id": 5, "title": "Designing Data-Intensive Applications", "price": 49.99, "stock": 5},
+    5: {
+        "id": 5,
+        "title": "Designing Data-Intensive Applications",
+        "price": 49.99,
+        "stock": 5,
+    },
 }
 
 
@@ -49,11 +54,6 @@ def place_order(book_id, quantity):
 def get_recommendations():
     """
     Pretends to call a downstream recommendation service.
-
-    NOTE FOR INTERVIEWERS: this is the planted performance problem. The call is
-    consistently slow (~800ms-1.5s) because it makes three sequential round
-    trips instead of one. A candidate with good tracing should be able to see
-    the three serialized spans and explain how to fix it (parallelize / batch).
     """
     results = []
     for _ in range(3):
