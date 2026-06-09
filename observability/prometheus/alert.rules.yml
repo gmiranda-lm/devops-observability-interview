@@ -1,0 +1,33 @@
+# Prometheus alerting rules.
+#
+# TASK 4 (optional, see README): define an alert here, OR define it as a
+# Grafana alert in the UI. Either approach is acceptable.
+#
+# Below is a COMMENTED example to show the shape. Uncomment and adapt it to
+# match the metric names you actually expose. Reload Prometheus after editing
+# (restart the container, or POST to /-/reload).
+#
+# groups:
+#   - name: bookstore
+#     rules:
+#       - alert: HighErrorRate
+#         expr: |
+#           sum(rate(http_requests_total{status=~"5.."}[1m]))
+#             / sum(rate(http_requests_total[1m])) > 0.05
+#         for: 1m
+#         labels:
+#           severity: warning
+#         annotations:
+#           summary: "5xx error rate above 5% for 1 minute"
+#
+#       - alert: HighRequestLatency
+#         expr: |
+#           histogram_quantile(0.95,
+#             sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.75
+#         for: 2m
+#         labels:
+#           severity: warning
+#         annotations:
+#           summary: "p95 latency above 750ms for 2 minutes"
+
+groups: []

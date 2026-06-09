@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - /etc/prometheus/alert.rules.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Scrapes the bookstore app. The app must expose Prometheus metrics on
+  # /metrics at port 8000 — that's one of the candidate's tasks. Until then,
+  # this target will show as DOWN in the Prometheus UI (Status -> Targets),
+  # which is expected.
+  - job_name: bookstore-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:8000"]

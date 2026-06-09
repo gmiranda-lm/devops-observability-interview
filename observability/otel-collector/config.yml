@@ -1,0 +1,41 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch: {}
+
+exporters:
+  # Traces -> Jaeger (Jaeger all-in-one accepts OTLP on its own 4317, which we
+  # mapped to host port 14317; inside the compose network it is jaeger:4317).
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+  # Logs -> Loki via its native OTLP endpoint.
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+
+  # Handy for debugging the pipeline: prints received telemetry to collector logs.
+  debug:
+    verbosity: normal
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp/jaeger, debug]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlphttp/loki, debug]
+    # A metrics pipeline is intentionally NOT defined here — metrics go straight
+    # to Prometheus via scraping of the app's /metrics endpoint. Candidates who
+    # prefer to push OTLP metrics can add a metrics pipeline + prometheus
+    # exporter, but the scrape path is the expected approach.
