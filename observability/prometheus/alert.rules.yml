@@ -30,4 +30,18 @@
 #         annotations:
 #           summary: "p95 latency above 750ms for 2 minutes"
 
-groups: []
+groups:
+  - name: bookstore
+    rules:
+      - alert: BookstoreHighP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 0.75
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Bookstore API p95 latency is above 750ms"
+          description: "p95 latency has been above 750ms for 2 minutes. This threshold should catch the consistently slow /recommendations dependency and repeated slow reads without firing on normal fast catalog traffic."
